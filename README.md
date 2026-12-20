@@ -244,6 +244,9 @@ Keep this roadmap up to date as the project evolves.
 - [ ] Configure the official GitHub Actions toolkit.
 - [ ] Configure linting.
 - [ ] Configure formatting.
+- [ ] Configure VSCode to lint and format on save, and to auto-save
+      files on focus change.
+- [ ] Recommend the required VSCode extensions.
 - [ ] Configure a unit testing framework.
 - [ ] Configure test coverage reporting.
 - [ ] Configure JavaScript bundling for action distribution.
@@ -253,6 +256,7 @@ Keep this roadmap up to date as the project evolves.
 - [ ] Create the action entry point.
 - [ ] Configure an appropriate supported Node.js runtime.
 - [ ] Create a continuous integration workflow.
+- [ ] Fail continuous integration when linting or formatting checks fail.
 - [ ] Add an open-source licence.
 
 ### Phase 2: Repository discovery

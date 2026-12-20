@@ -1,0 +1,35 @@
+name: Magic Coffee Table
+description: Intelligent, relevance-based artifact retention for GitHub Actions.
+author: Thin Air
+
+branding:
+  icon: zap
+  color: purple
+
+inputs:
+  dry-run:
+    description: Report what would disappear without deleting anything.
+    required: false
+    default: 'true'
+  token:
+    description: GitHub token used to access the repository.
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  artifacts-discovered:
+    description: Number of artifacts discovered.
+  artifacts-retained:
+    description: Number of artifacts retained.
+  artifacts-eligible:
+    description: Number of artifacts eligible for deletion.
+  artifacts-deleted:
+    description: Number of artifacts successfully deleted.
+  bytes-reclaimable:
+    description: Storage eligible for reclamation.
+  bytes-reclaimed:
+    description: Storage successfully reclaimed.
+
+runs:
+  using: node24
+  main: dist/index.js

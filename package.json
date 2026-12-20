@@ -1,0 +1,51 @@
+{
+  "name": "magic-coffee-table",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Intelligent, relevance-based artifact retention for GitHub Actions.",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "prebuild": "node scripts/check-node.mjs",
+    "build": "node scripts/build.mjs",
+    "pretypecheck": "node scripts/check-node.mjs",
+    "typecheck": "tsc",
+    "prelint": "node scripts/check-node.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "preformat:check": "node scripts/check-node.mjs",
+    "format:check": "prettier --check .",
+    "pretest": "node scripts/check-node.mjs",
+    "test": "vitest run",
+    "precoverage": "node scripts/check-node.mjs",
+    "coverage": "vitest run --coverage",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run coverage && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/from-thin-air/magic-coffee-table.git"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/from-thin-air/magic-coffee-table/issues"
+  },
+  "homepage": "https://github.com/from-thin-air/magic-coffee-table#readme",
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -130,10 +130,11 @@ Set `dry-run` to `false` to enable the magic.
 
 ### Inputs
 
-| Input     | Description                                           | Default        |
-| --------- | ----------------------------------------------------- | -------------- |
-| `dry-run` | Report what would disappear without deleting anything | `true`         |
-| `token`   | GitHub token used to access the repository            | `github.token` |
+| Input     | Description                                                                                      | Default        |
+| --------- | ------------------------------------------------------------------------------------------------ | -------------- |
+| `debug`   | List every artifact with its dates, verdict and reasons (also enabled by GitHub's debug logging) | `false`        |
+| `dry-run` | Report what would disappear without deleting anything                                            | `true`         |
+| `token`   | GitHub token used to access the repository                                                       | `github.token` |
 
 ### Outputs
 

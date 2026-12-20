@@ -11,6 +11,10 @@ inputs:
     description: Report what would disappear without deleting anything.
     required: false
     default: 'true'
+  debug:
+    description: List every artifact with its dates and whether it is flagged for deletion, and why.
+    required: false
+    default: 'false'
   token:
     description: GitHub token used to access the repository.
     required: false

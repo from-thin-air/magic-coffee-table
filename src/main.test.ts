@@ -32,10 +32,10 @@ const state = (artifactCount: number): RepositoryState => ({
   workflowRuns: [],
 });
 
-const inputs = (dryRun: boolean | Error, token: string) => {
-  vi.mocked(core.getBooleanInput).mockImplementation(() => {
+const inputs = (dryRun: boolean | Error, token: string, debug = false) => {
+  vi.mocked(core.getBooleanInput).mockImplementation((name) => {
     if (dryRun instanceof Error) throw dryRun;
-    return dryRun;
+    return name === 'debug' ? debug : dryRun;
   });
   vi.mocked(core.getInput).mockReturnValue(token);
 };
@@ -48,9 +48,13 @@ beforeEach(() => {
 });
 
 describe('readInputs', () => {
-  it('reads dry-run and token', () => {
+  it('reads debug, dry-run and token', () => {
     inputs(true, 'abc');
-    expect(readInputs()).toEqual({ dryRun: true, token: 'abc' });
+    expect(readInputs()).toEqual({
+      debug: false,
+      dryRun: true,
+      token: 'abc',
+    });
     expect(core.getInput).toHaveBeenCalledWith('token', { required: true });
   });
 });
@@ -122,6 +126,31 @@ describe('run', () => {
       'artifacts-deleted': 0,
       'bytes-reclaimed': 0,
     });
+  });
+
+  it('lists every artifact decision when the debug input is set', async () => {
+    inputs(true, 'abc', true);
+    vi.mocked(discoverRepository).mockResolvedValue(state(2));
+    await run();
+    expect(core.startGroup).toHaveBeenCalledWith('Artifact decisions');
+    expect(core.endGroup).toHaveBeenCalled();
+    const lines = vi.mocked(core.info).mock.calls.map(([line]) => line);
+    expect(lines.filter((line) => line.startsWith('RETAIN #'))).toHaveLength(2);
+  });
+
+  it('lists decisions when the runner has debug logging enabled', async () => {
+    inputs(true, 'abc');
+    vi.mocked(core.isDebug).mockReturnValue(true);
+    vi.mocked(discoverRepository).mockResolvedValue(state(1));
+    await run();
+    expect(core.startGroup).toHaveBeenCalled();
+  });
+
+  it('stays quiet about individual artifacts by default', async () => {
+    inputs(true, 'abc');
+    vi.mocked(discoverRepository).mockResolvedValue(state(1));
+    await run();
+    expect(core.startGroup).not.toHaveBeenCalled();
   });
 
   it('reports live runs', async () => {

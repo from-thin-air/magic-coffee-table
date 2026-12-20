@@ -1,10 +1,13 @@
 import * as core from '@actions/core';
 import * as github from '@actions/github';
 
+import { describeDecisions } from './debug.js';
 import { discoverRepository } from './discovery/discover.js';
 import { createGitHubReadApi } from './discovery/github.js';
+import { planRetention } from './retention/retention.js';
 
 export interface Inputs {
+  debug: boolean;
   dryRun: boolean;
   token: string;
 }
@@ -20,6 +23,7 @@ export const OUTPUT_NAMES = [
 
 export function readInputs(): Inputs {
   return {
+    debug: core.getBooleanInput('debug'),
     dryRun: core.getBooleanInput('dry-run'),
     token: core.getInput('token', { required: true }),
   };
@@ -27,7 +31,7 @@ export function readInputs(): Inputs {
 
 export async function run(): Promise<void> {
   try {
-    const { dryRun, token } = readInputs();
+    const { debug, dryRun, token } = readInputs();
     core.setSecret(token);
     core.info(
       dryRun
@@ -43,12 +47,26 @@ export async function run(): Promise<void> {
       `Found ${String(state.artifacts.length)} artifacts, ${String(state.branches.length)} branches, ${String(state.pullRequests.length)} open pull requests and ${String(state.workflowRuns.length)} workflow runs.`,
     );
 
-    for (const name of OUTPUT_NAMES) {
-      core.setOutput(
-        name,
-        name === 'artifacts-discovered' ? state.artifacts.length : 0,
-      );
+    const plan = planRetention(state);
+    core.info(
+      `${String(plan.retained.artifacts)} artifacts will stay on the table; ${String(plan.eligible.artifacts)} (${String(plan.eligible.bytes)} bytes) are eligible to disappear.`,
+    );
+
+    if (debug || core.isDebug()) {
+      core.startGroup('Artifact decisions');
+      for (const line of describeDecisions(plan.decisions)) core.info(line);
+      core.endGroup();
     }
+
+    const outputs: Record<(typeof OUTPUT_NAMES)[number], number> = {
+      'artifacts-discovered': plan.discovered.artifacts,
+      'artifacts-retained': plan.retained.artifacts,
+      'artifacts-eligible': plan.eligible.artifacts,
+      'artifacts-deleted': 0,
+      'bytes-reclaimable': plan.eligible.bytes,
+      'bytes-reclaimed': 0,
+    };
+    for (const name of OUTPUT_NAMES) core.setOutput(name, outputs[name]);
   } catch (error) {
     core.setFailed(error instanceof Error ? error : String(error));
   }

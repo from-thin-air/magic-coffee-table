@@ -1,4 +1,4 @@
-import { build } from 'esbuild'
+import { build } from 'esbuild';
 
 await build({
   entryPoints: ['src/index.ts'],
@@ -12,4 +12,4 @@ await build({
   },
   sourcemap: true,
   legalComments: 'none',
-})
+});

@@ -3,8 +3,8 @@ description: Intelligent, relevance-based artifact retention for GitHub Actions.
 author: Thin Air
 
 branding:
-  icon: coffee
-  color: brown
+  icon: eye-off
+  color: purple
 
 inputs:
   dry-run:

@@ -63,12 +63,65 @@ describe('run', () => {
     expect(core.setSecret).toHaveBeenCalledWith('abc');
     expect(github.getOctokit).toHaveBeenCalledWith('abc');
     expect(core.setFailed).not.toHaveBeenCalled();
-    expect(vi.mocked(core.setOutput).mock.calls).toEqual(
-      OUTPUT_NAMES.map((name) => [
-        name,
-        name === 'artifacts-discovered' ? 3 : 0,
-      ]),
+    expect(Object.fromEntries(vi.mocked(core.setOutput).mock.calls)).toEqual({
+      'artifacts-discovered': 3,
+      'artifacts-retained': 3,
+      'artifacts-eligible': 0,
+      'artifacts-deleted': 0,
+      'bytes-reclaimable': 0,
+      'bytes-reclaimed': 0,
+    });
+    expect(vi.mocked(core.setOutput).mock.calls.map(([name]) => name)).toEqual(
+      OUTPUT_NAMES,
     );
+  });
+
+  it('reports what is eligible for deletion without deleting anything', async () => {
+    inputs(true, 'abc');
+    const base = state(1);
+    vi.mocked(discoverRepository).mockResolvedValue({
+      ...base,
+      artifacts: [
+        {
+          id: 1,
+          name: 'a',
+          sizeInBytes: 5,
+          expired: false,
+          createdAt: null,
+          expiresAt: null,
+          run: {
+            runId: 9,
+            headRepositoryId: 1,
+            headBranch: 'gone',
+            headSha: 'x',
+          },
+        },
+      ],
+      workflowRuns: [
+        {
+          id: 9,
+          workflowId: 1,
+          runNumber: 1,
+          runAttempt: 1,
+          headBranch: 'gone',
+          headSha: 'x',
+          headRepositoryId: 1,
+          event: 'push',
+          status: 'completed',
+          conclusion: 'success',
+          createdAt: '2026-01-01T00:00:00Z',
+          pullRequestNumbers: [],
+        },
+      ],
+    });
+    await run();
+    const outputs = Object.fromEntries(vi.mocked(core.setOutput).mock.calls);
+    expect(outputs).toMatchObject({
+      'artifacts-eligible': 1,
+      'bytes-reclaimable': 5,
+      'artifacts-deleted': 0,
+      'bytes-reclaimed': 0,
+    });
   });
 
   it('reports live runs', async () => {

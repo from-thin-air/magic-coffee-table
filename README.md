@@ -287,27 +287,27 @@ Keep this roadmap up to date as the project evolves.
 
 ### Phase 3: Retention engine
 
-- [ ] Implement the retention engine as pure functions.
-- [ ] Group workflow runs by workflow and branch identity.
-- [ ] Determine a reliable ordering of workflow runs.
-- [ ] Determine the most recent successful run for each group.
-- [ ] Protect artifacts from the most recent successful run.
-- [ ] Protect artifacts from subsequent runs.
-- [ ] Protect artifacts from workflows that have never succeeded
+- [x] Implement the retention engine as pure functions.
+- [x] Group workflow runs by workflow and branch identity.
+- [x] Determine a reliable ordering of workflow runs.
+- [x] Determine the most recent successful run for each group.
+- [x] Protect artifacts from the most recent successful run.
+- [x] Protect artifacts from subsequent runs.
+- [x] Protect artifacts from workflows that have never succeeded
       on an active branch.
-- [ ] Protect artifacts associated with current branch heads.
-- [ ] Protect artifacts associated with current open PR heads.
-- [ ] Account for synthetic pull request merge commits.
-- [ ] Account for workflow reruns and run attempts.
-- [ ] Remove branch-specific protection for deleted branches.
-- [ ] Protect artifacts associated with non-terminal runs.
-- [ ] Protect artifacts with missing or ambiguous metadata.
-- [ ] Combine retention criteria using logical OR.
-- [ ] Generate identifiable reasons for retention decisions.
-- [ ] Generate identifiable reasons for deletion eligibility.
-- [ ] Produce a deterministic deletion plan.
-- [ ] Calculate retained and reclaimable storage.
-- [ ] Ensure artifacts satisfying multiple criteria are not
+- [x] Protect artifacts associated with current branch heads.
+- [x] Protect artifacts associated with current open PR heads.
+- [x] Account for synthetic pull request merge commits.
+- [x] Account for workflow reruns and run attempts.
+- [x] Remove branch-specific protection for deleted branches.
+- [x] Protect artifacts associated with non-terminal runs.
+- [x] Protect artifacts with missing or ambiguous metadata.
+- [x] Combine retention criteria using logical OR.
+- [x] Generate identifiable reasons for retention decisions.
+- [x] Generate identifiable reasons for deletion eligibility.
+- [x] Produce a deterministic deletion plan.
+- [x] Calculate retained and reclaimable storage.
+- [x] Ensure artifacts satisfying multiple criteria are not
       double-counted.
 
 ### Phase 4: Deletion engine

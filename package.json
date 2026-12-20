@@ -8,12 +8,18 @@
     "node": "24.x"
   },
   "scripts": {
+    "prebuild": "node scripts/check-node.mjs",
     "build": "node scripts/build.mjs",
+    "pretypecheck": "node scripts/check-node.mjs",
     "typecheck": "tsc",
+    "prelint": "node scripts/check-node.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
+    "preformat:check": "node scripts/check-node.mjs",
     "format:check": "prettier --check .",
+    "pretest": "node scripts/check-node.mjs",
     "test": "vitest run",
+    "precoverage": "node scripts/check-node.mjs",
     "coverage": "vitest run --coverage",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run coverage && npm run build"
   },

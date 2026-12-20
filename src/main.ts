@@ -1,4 +1,8 @@
 import * as core from '@actions/core';
+import * as github from '@actions/github';
+
+import { discoverRepository } from './discovery/discover.js';
+import { createGitHubReadApi } from './discovery/github.js';
 
 export interface Inputs {
   dryRun: boolean;
@@ -21,7 +25,7 @@ export function readInputs(): Inputs {
   };
 }
 
-export function run(): void {
+export async function run(): Promise<void> {
   try {
     const { dryRun, token } = readInputs();
     core.setSecret(token);
@@ -30,8 +34,20 @@ export function run(): void {
         ? 'Dry run: nothing will disappear.'
         : 'Live run: things may disappear.',
     );
+
+    const { owner, repo } = github.context.repo;
+    const state = await discoverRepository(
+      createGitHubReadApi(github.getOctokit(token), { owner, name: repo }),
+    );
+    core.info(
+      `Found ${String(state.artifacts.length)} artifacts, ${String(state.branches.length)} branches, ${String(state.pullRequests.length)} open pull requests and ${String(state.workflowRuns.length)} workflow runs.`,
+    );
+
     for (const name of OUTPUT_NAMES) {
-      core.setOutput(name, 0);
+      core.setOutput(
+        name,
+        name === 'artifacts-discovered' ? state.artifacts.length : 0,
+      );
     }
   } catch (error) {
     core.setFailed(error instanceof Error ? error : String(error));

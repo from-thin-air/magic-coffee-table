@@ -264,26 +264,26 @@ Keep this roadmap up to date as the project evolves.
 
 ### Phase 2: Repository discovery
 
-- [ ] Authenticate using the supplied GitHub token.
-- [ ] Determine the repository from the GitHub Actions context.
-- [ ] Discover all non-expired repository artifacts.
-- [ ] Discover all repository branches and their head commits.
-- [ ] Discover all open pull requests.
-- [ ] Discover pull request head repositories and commits.
-- [ ] Discover relevant workflow runs.
-- [ ] Associate artifacts with their workflow runs.
-- [ ] Identify workflows by stable workflow IDs.
-- [ ] Identify branches by repository and branch identity.
-- [ ] Resolve pull request synthetic merge commit associations.
-- [ ] Investigate GitHub API behaviour for workflow reruns.
-- [ ] Investigate GitHub API behaviour for deleted branches.
-- [ ] Investigate GitHub API behaviour for deleted workflow runs.
-- [ ] Implement pagination for all applicable API endpoints.
-- [ ] Handle GitHub API rate limits.
-- [ ] Handle transient API failures.
-- [ ] Detect incomplete repository discovery.
-- [ ] Represent discovered repository state using typed data structures.
-- [ ] Ensure repository discovery performs no destructive operations.
+- [x] Authenticate using the supplied GitHub token.
+- [x] Determine the repository from the GitHub Actions context.
+- [x] Discover all non-expired repository artifacts.
+- [x] Discover all repository branches and their head commits.
+- [x] Discover all open pull requests.
+- [x] Discover pull request head repositories and commits.
+- [x] Discover relevant workflow runs.
+- [x] Associate artifacts with their workflow runs.
+- [x] Identify workflows by stable workflow IDs.
+- [x] Identify branches by repository and branch identity.
+- [x] Resolve pull request synthetic merge commit associations.
+- [x] Investigate GitHub API behaviour for workflow reruns.
+- [x] Investigate GitHub API behaviour for deleted branches.
+- [x] Investigate GitHub API behaviour for deleted workflow runs.
+- [x] Implement pagination for all applicable API endpoints.
+- [x] Handle GitHub API rate limits.
+- [x] Handle transient API failures.
+- [x] Detect incomplete repository discovery.
+- [x] Represent discovered repository state using typed data structures.
+- [x] Ensure repository discovery performs no destructive operations.
 
 ### Phase 3: Retention engine
 

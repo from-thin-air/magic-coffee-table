@@ -86,16 +86,16 @@ on retention.
 
 ## Examples
 
-| Scenario | Behaviour |
-| --- | --- |
-| Workflow succeeds repeatedly | Retain the latest successful run and any branch-head artifacts |
-| Workflow begins failing | Retain the last successful run and subsequent runs |
-| Workflow recovers | Earlier debugging artifacts become eligible for deletion |
-| Workflow has never succeeded | Retain all artifacts while the branch remains active |
-| Pull request remains dormant | Current preview artifacts remain available |
-| Pull request receives new commits | Superseded artifacts become eligible for deletion when no longer protected |
-| Pull request is merged and its branch deleted | Obsolete branch artifacts become eligible for deletion |
-| Multiple workflows run on the same commit | Retain all artifacts associated with the branch head |
+| Scenario                                      | Behaviour                                                                  |
+| --------------------------------------------- | -------------------------------------------------------------------------- |
+| Workflow succeeds repeatedly                  | Retain the latest successful run and any branch-head artifacts             |
+| Workflow begins failing                       | Retain the last successful run and subsequent runs                         |
+| Workflow recovers                             | Earlier debugging artifacts become eligible for deletion                   |
+| Workflow has never succeeded                  | Retain all artifacts while the branch remains active                       |
+| Pull request remains dormant                  | Current preview artifacts remain available                                 |
+| Pull request receives new commits             | Superseded artifacts become eligible for deletion when no longer protected |
+| Pull request is merged and its branch deleted | Obsolete branch artifacts become eligible for deletion                     |
+| Multiple workflows run on the same commit     | Retain all artifacts associated with the branch head                       |
 
 ## Usage
 
@@ -130,21 +130,21 @@ Set `dry-run` to `false` to enable the magic.
 
 ### Inputs
 
-| Input | Description | Default |
-| --- | --- | --- |
-| `dry-run` | Report what would disappear without deleting anything | `true` |
-| `token` | GitHub token used to access the repository | `github.token` |
+| Input     | Description                                           | Default        |
+| --------- | ----------------------------------------------------- | -------------- |
+| `dry-run` | Report what would disappear without deleting anything | `true`         |
+| `token`   | GitHub token used to access the repository            | `github.token` |
 
 ### Outputs
 
-| Output | Description |
-| --- | --- |
-| `artifacts-discovered` | Number of artifacts discovered |
-| `artifacts-retained` | Number of artifacts retained |
-| `artifacts-eligible` | Number of artifacts eligible for deletion |
-| `artifacts-deleted` | Number of artifacts successfully deleted |
-| `bytes-reclaimable` | Storage eligible for reclamation |
-| `bytes-reclaimed` | Storage successfully reclaimed |
+| Output                 | Description                               |
+| ---------------------- | ----------------------------------------- |
+| `artifacts-discovered` | Number of artifacts discovered            |
+| `artifacts-retained`   | Number of artifacts retained              |
+| `artifacts-eligible`   | Number of artifacts eligible for deletion |
+| `artifacts-deleted`    | Number of artifacts successfully deleted  |
+| `bytes-reclaimable`    | Storage eligible for reclamation          |
+| `bytes-reclaimed`      | Storage successfully reclaimed            |
 
 ## Safety
 
@@ -239,28 +239,28 @@ Keep this roadmap up to date as the project evolves.
 
 ### Phase 1: Project foundations
 
-- [ ] Initialise the TypeScript project.
-- [ ] Configure TypeScript with strict type checking.
-- [ ] Configure the official GitHub Actions toolkit.
-- [ ] Configure linting.
-- [ ] Configure formatting.
-- [ ] Configure VSCode to lint and format on save, and to auto-save
+- [x] Initialise the TypeScript project.
+- [x] Configure TypeScript with strict type checking.
+- [x] Configure the official GitHub Actions toolkit.
+- [x] Configure linting.
+- [x] Configure formatting.
+- [x] Configure VSCode to lint and format on save, and to auto-save
       files on focus change.
-- [ ] Recommend the required VSCode extensions.
-- [ ] Configure a unit testing framework.
-- [ ] Configure test coverage reporting.
-- [ ] Configure JavaScript bundling for action distribution.
-- [ ] Define the action metadata in `action.yml`.
-- [ ] Define action inputs and defaults.
-- [ ] Define action outputs.
-- [ ] Create the action entry point.
-- [ ] Configure an appropriate supported Node.js runtime.
-- [ ] Pin `.nvmrc` to the newest Node.js version supported by the GitHub
+- [x] Recommend the required VSCode extensions.
+- [x] Configure a unit testing framework.
+- [x] Configure test coverage reporting.
+- [x] Configure JavaScript bundling for action distribution.
+- [x] Define the action metadata in `action.yml`.
+- [x] Define action inputs and defaults.
+- [x] Define action outputs.
+- [x] Create the action entry point.
+- [x] Configure an appropriate supported Node.js runtime.
+- [x] Pin `.nvmrc` to the newest Node.js version supported by the GitHub
       Actions runtime, and use it for development and CI.
-- [ ] Target that Node.js version in TypeScript and the bundler.
-- [ ] Create a continuous integration workflow.
-- [ ] Fail continuous integration when linting or formatting checks fail.
-- [ ] Add an open-source licence.
+- [x] Target that Node.js version in TypeScript and the bundler.
+- [x] Create a continuous integration workflow.
+- [x] Fail continuous integration when linting or formatting checks fail.
+- [x] Add an open-source licence.
 
 ### Phase 2: Repository discovery
 

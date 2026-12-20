@@ -255,6 +255,8 @@ Keep this roadmap up to date as the project evolves.
 - [ ] Define action outputs.
 - [ ] Create the action entry point.
 - [ ] Configure an appropriate supported Node.js runtime.
+- [ ] Use the latest Node.js LTS release for development and CI, pinned
+      with `.nvmrc`.
 - [ ] Create a continuous integration workflow.
 - [ ] Fail continuous integration when linting or formatting checks fail.
 - [ ] Add an open-source licence.

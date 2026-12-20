@@ -8,3 +8,4 @@ Magic Coffee Table is a TypeScript GitHub Action that deletes obsolete workflow 
 - Avoid unnecessary abstractions, dependencies and configuration.
 - Write automated tests alongside code. Tick roadmap items in `README.md` only when implementation and tests are complete.
 - Use SSH for git remotes.
+- Run shell commands with the `.nvmrc` Node version: `. ~/.nvm/nvm.sh && nvm use && <command>`.

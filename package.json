@@ -5,7 +5,7 @@
   "description": "Intelligent, relevance-based artifact retention for GitHub Actions.",
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": "24.x"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
